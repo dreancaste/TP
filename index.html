@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaburApp — Servicios en tu zona</title>
+
+  <!-- Iconos y Leaflet -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Estilos (archivo separado) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- SPLASH (animación de entrada) -->
+  <div id="splash" class="splash-screen" aria-hidden="false">
+    <img src="https://picsum.photos/400/300?random=12" class="splash-logo" alt="LaburApp logo" />
+    <h1>LaburApp</h1>
+    <p>Conectamos servicios con tu zona 💪</p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="app-header" role="banner">
+    <button id="menuToggle" class="menu-btn" aria-label="Abrir menú"><i class="fa fa-bars"></i></button>
+
+    <div class="brand" role="img" aria-label="LaburApp">
+      <img src="https://picsum.photos/400/300?random=12" class="logo" alt="Logo LaburApp" />
+      <h1 class="brand-title">LaburApp</h1>
+    </div>
+
+    <div class="header-actions">
+      <button id="notifBtn" class="action-btn" aria-label="Notificaciones"><i class="fa fa-bell"></i></button>
+      <button id="profileBtn" class="action-btn" aria-label="Mi perfil"><i class="fa fa-user-circle"></i></button>
+    </div>
+  </header>
+
+  <!-- MENÚ LATERAL -->
+  <aside id="sideMenu" class="side-menu" aria-hidden="true" aria-label="Menú principal">
+    <div class="side-menu-header">
+      <h2>Menú</h2>
+      <button id="closeMenu" class="menu-btn" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+
+    <ul class="side-menu-list" role="menu">
+      <li role="menuitem" data-view="inicio"><i class="fa fa-home"></i> Inicio</li>
+      <li role="menuitem" data-view="perfil"><i class="fa fa-user"></i> Perfil</li>
+      <li role="menuitem" data-view="chats"><i class="fa fa-comments"></i> Mis chats</li>
+      <li role="menuitem" data-view="pedidos"><i class="fa fa-clipboard-list"></i> Mis pedidos</li>
+      <li role="menuitem" data-view="configuracion"><i class="fa fa-cog"></i> Configuración</li>
+      <li role="menuitem" id="openRegister"><i class="fa fa-sign-in-alt"></i> Iniciar / Registrar</li>
+    </ul>
+  </aside>
+
+  <!-- OVERLAY -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <!-- MAIN (VISTAS SPA) -->
+  <main id="appMain" role="main">
+    <!-- INICIO -->
+    <section id="view-inicio" class="view active" data-viewname="inicio">
+      <div class="inicio-container">
+        <!-- Barra de búsqueda flotante -->
+        <div class="search-bar" role="search">
+          <input id="searchInput" type="search" placeholder="🔍 Buscar un servicio o profesional..." aria-label="Buscar servicio" />
+          <button id="searchBtn" aria-label="Buscar"><i class="fa fa-search"></i></button>
+        </div>
+
+        <!-- Servicios destacados -->
+        <div class="servicios-destacados" id="featuredServices" aria-hidden="false">
+          <div class="serv-card" data-category="plomeria"><i class="fa fa-wrench"></i><p>Plomería</p></div>
+          <div class="serv-card" data-category="electricidad"><i class="fa fa-bolt"></i><p>Electricidad</p></div>
+          <div class="serv-card" data-category="limpieza"><i class="fa fa-broom"></i><p>Limpieza</p></div>
+          <div class="serv-card" data-category="pintura"><i class="fa fa-paint-roller"></i><p>Pintura</p></div>
+          <div class="serv-card" data-category="gasista"><i class="fa fa-hammer"></i><p>Gasista</p></div>
+          <!-- Botón de todos los rubros -->
+            <div class="servicios-todos">
+            <button id="btnTodosRubros">
+                <i class="fa fa-th-large"></i> Todos los rubros
+            </button>
+            </div>
+        </div>
+
+        <!-- Mapa Leaflet -->
+        <div id="map" role="region" aria-label="Mapa de prestadores"></div>
+
+        <!-- Lista flotante de proveedores -->
+        <div class="providers" id="providersList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="view-perfil" class="view" data-viewname="perfil" aria-hidden="true">
+      <div class="perfil-container">
+        <div class="perfil-header">
+          <div class="avatar">
+            <img id="avatarImg" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Foto de perfil" />
+            <button id="editAvatarBtn" class="btn-edit-avatar" title="Cambiar foto"><i class="fa fa-camera"></i></button>
+            <input id="avatarFile" type="file" accept="image/*" class="hidden-input" />
+          </div>
+          <div class="perfil-info">
+            <h2>Mi perfil</h2>
+            <p class="perfil-sub">Información personal y contacto</p>
+          </div>
+        </div>
+
+        <form id="profileForm" class="perfil-form">
+          <div class="form-group">
+            <label><i class="fa fa-user"></i> Nombre completo</label>
+            <input id="profileName" type="text" placeholder="Tu nombre y apellido" value="Luciano Larrosa" />
+          </div>
+
+          <div class="form-group">
+            <label><i class="fa fa-envelope"></i> Correo electrónico</label>
+            <input id="profileEmail" type="email" placeholder="correo@ejemplo.com" value="luciano@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label><i class="fa fa-phone"></i> Teléfono</label>
+            <input id="profilePhone" type="tel" placeholder="+54 9 ..." value="+54 9 11 1234-5678" />
+          </div>
+
+          <div class="form-group">
+            <label><i class="fa fa-map-marker-alt"></i> Zona</label>
+            <input id="profileZone" type="text" placeholder="Ej: Caballito, Buenos Aires" />
+          </div>
+
+          <div class="form-group">
+            <label><i class="fa fa-lock"></i> Contraseña</label>
+            <input id="profilePass" type="password" placeholder="********" />
+          </div>
+
+          <button id="saveProfile" type="submit" class="btn-guardar"><i class="fa fa-save"></i> Guardar cambios</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CHATS (vista por solicitudes/servicios contratados) -->
+<section id="view-chats" class="view" data-viewname="chats" aria-hidden="true">
+  <div class="chats-container">
+    <h2>Mis chats</h2>
+    <p class="sub">Conversaciones por servicios que contrataste</p>
+
+    <div id="chatList" class="chat-list" aria-live="polite" role="list">
+      <!-- Tarjetas generadas por JS -->
+    </div>
+  </div>
+
+  <!-- Ventana de chat individual -->
+  <div id="chatWindow" class="chat-window hidden" aria-hidden="true" role="region" aria-label="Chat individual">
+    <div class="chat-header">
+      <button id="closeChat" class="btn-back" aria-label="Volver al listado de chats"><i class="fa fa-arrow-left"></i></button>
+      <h3 id="chatTitle" class="chat-title">Chat</h3>
+    </div>
+
+    <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" tabindex="0">
+      <!-- Mensajes generados por JS -->
+    </div>
+
+    <div class="chat-input">
+      <input id="msgInput" type="text" placeholder="Escribe un mensaje..." aria-label="Escribir mensaje" autocomplete="off" />
+      <button id="sendMsg" aria-label="Enviar mensaje"><i class="fa fa-paper-plane"></i></button>
+    </div>
+  </div>
+</section>
+
+
+    <!-- PEDIDOS -->
+    <section id="view-pedidos" class="view" data-viewname="pedidos" aria-hidden="true">
+      <h2>Mis pedidos</h2>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <!-- CONFIGURACIÓN (MAQUETA DESARROLLADA) -->
+<section id="view-configuracion" class="view" data-viewname="configuracion">
+  <h2><i class="fa fa-cog"></i> Configuración</h2>
+
+  <div class="config-container">
+    <!-- Menú lateral -->
+    <aside class="config-menu">
+      <button class="config-link active" data-section="notificaciones"><i class="fa fa-bell"></i> Notificaciones</button>
+      <button class="config-link" data-section="privacidad"><i class="fa fa-lock"></i> Privacidad</button>
+      <button class="config-link" data-section="cuenta"><i class="fa fa-user"></i> Cuenta</button>
+      <button class="config-link" data-section="apariencia"><i class="fa fa-paint-brush"></i> Apariencia</button>
+      <button class="config-link" data-section="acerca"><i class="fa fa-info-circle"></i> Acerca de</button>
+    </aside>
+
+    <!-- Contenido de configuración -->
+    <div class="config-content">
+      <div class="config-section active" id="config-notificaciones">
+        <h3>Notificaciones</h3>
+        <p>Simula activar o desactivar notificaciones dentro de la app.</p>
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="config-section" id="config-privacidad">
+        <h3>Privacidad</h3>
+        <p>Permisos y visibilidad de tu perfil (maqueta).</p>
+        <div class="checkbox-list">
+          <label><input type="checkbox" checked> Mostrar mi nombre completo</label>
+          <label><input type="checkbox"> Mostrar mi teléfono</label>
+          <label><input type="checkbox" checked> Compartir ubicación</label>
+        </div>
+      </div>
+
+      <div class="config-section" id="config-cuenta">
+        <h3>Cuenta</h3>
+        <p>Opciones de tu cuenta (solo de muestra).</p>
+        <button class="btn-outline">Cambiar contraseña</button>
+        <button class="btn-outline">Cerrar sesión</button>
+      </div>
+
+      <div class="config-section" id="config-apariencia">
+        <h3>Apariencia</h3>
+        <p>Seleccioná un tema visual (solo demostrativo).</p>
+        <div class="theme-options">
+          <button class="theme-btn" style="background:#4CAF50" title="Verde"></button>
+          <button class="theme-btn" style="background:#6a4fb0" title="Violeta"></button>
+          <button class="theme-btn" style="background:#ffffff;border:1px solid #ccc" title="Claro"></button>
+        </div>
+      </div>
+
+      <div class="config-section" id="config-acerca">
+        <h3>Acerca de LaburApp</h3>
+        <p>Versión 1.0. Maqueta educativa basada en apps de servicios (PedidosYa, Rappi, etc.).</p>
+        <p>Proyecto académico - Grupo 3, IFTS 11, 2025.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- MODALES (registro, detalle prestador, reserva) -->
+  <div id="registerModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-modal" data-close="registerModal" aria-label="Cerrar"><i class="fa fa-times"></i></button>
+      <h3>Registro rápido</h3>
+      <form id="registerForm">
+        <label>Nombre completo<input id="regName" required /></label>
+        <label>Contacto (tel/email)<input id="regContact" required /></label>
+        <label>Tipo de usuario
+          <select id="regType">
+            <option value="cliente">Cliente</option>
+            <option value="prestador">Prestador</option>
+          </select>
+        </label>
+        <div id="prestadorFields" style="display:none">
+          <label>Servicios (coma-separated)<input id="regServices" placeholder="plomeria,electricidad" /></label>
+          <label>Descripción<textarea id="regDesc"></textarea></label>
+        </div>
+        <label>Contraseña<input id="regPass" type="password" required /></label>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" data-close="registerModal">Cancelar</button>
+          <button type="submit" class="btn-primary">Registrarme</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content" id="detailContent">
+      <button class="close-modal" data-close="detailModal" aria-label="Cerrar"><i class="fa fa-times"></i></button>
+      <!-- contenido llenado por JS -->
+    </div>
+  </div>
+
+  <div id="reserveModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-modal" data-close="reserveModal" aria-label="Cerrar"><i class="fa fa-times"></i></button>
+      <h3 id="reserveTitle">Reservar servicio</h3>
+      <form id="reserveForm">
+        <label>Prestador<input id="resProvider" readonly /></label>
+        <label>Fecha y hora<input id="resDatetime" type="datetime-local" required /></label>
+        <label>Urgencia
+          <select id="resUrgency">
+            <option value="normal">Normal</option>
+            <option value="urgente">Urgente (+50%)</option>
+          </select>
+        </label>
+        <label>Presupuesto estimado (opcional)<input id="resBudget" type="number" /></label>
+        <div>Costo estimado: <strong id="costEstimate">$0</strong></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" data-close="reserveModal">Cancelar</button>
+          <button type="submit" class="btn-primary">Confirmar (simulado)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <button id="btnAtencionCliente" class="btn-floating" aria-label="Atención al Cliente">
+  <i class="fa fa-headset"></i>
+</button>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,930 @@
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f8fa;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----------- SPLASH ----------- */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  background: #4caf50;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.splash-logo {
+  width: 120px;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.splash-screen h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.splash-screen p {
+  font-size: 1.2rem;
+}
+
+/* ----------- HEADER ----------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #4caf50;
+  color: white;
+  padding: 0.5rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+}
+
+.brand .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+}
+
+.brand-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ----------- MENÚ LATERAL ----------- */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100vh;
+  background: #6a4fb0;
+  color: white;
+  box-shadow: 2px 0 8px rgb(0 0 0 / 0.3);
+  transition: left 0.3s ease;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.side-menu[aria-hidden="false"] {
+  left: 0;
+}
+
+.side-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.side-menu-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.side-menu-list {
+  list-style: none;
+  flex-grow: 1;
+}
+
+.side-menu-list li {
+  padding: 0.75rem 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.side-menu-list li:hover,
+.side-menu-list li:focus {
+  background: rgba(255 255 255 / 0.15);
+  outline: none;
+}
+
+/* ----------- OVERLAY ----------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1050;
+}
+
+.overlay[aria-hidden="false"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ----------- MAIN ----------- */
+main#appMain {
+  flex-grow: 1;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ----------- VIEWS ----------- */
+.view {
+  display: none;
+  flex-direction: column;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* ----------- INICIO (home) ----------- */
+.inicio-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Barra de búsqueda */
+.search-bar {
+  display: flex;
+  max-width: 600px;
+  margin: 0 auto;
+  gap: 0.5rem;
+}
+
+.search-bar input[type="search"] {
+  flex-grow: 1;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #6a4fb0;
+  border-radius: 4px;
+  transition: border-color 0.3s ease;
+}
+
+.search-bar input[type="search"]:focus {
+  border-color: #4caf50;
+  outline: none;
+}
+
+.search-bar button {
+  background: #4caf50;
+  border: none;
+  padding: 0 1rem;
+  color: white;
+  font-size: 1.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.search-bar button:hover {
+  background: #3a8a33;
+}
+
+/* Servicios destacados */
+.servicios-destacados {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.serv-card {
+  flex: 1 1 120px;
+  max-width: 140px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  color: #6a4fb0;
+  transition: background 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+.serv-card i {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.serv-card p {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.serv-card:hover,
+.serv-card:focus {
+  background: #6a4fb0;
+  color: white;
+  outline: none;
+}
+
+/* Botón todos los rubros */
+.servicios-todos {
+  flex-basis: 100%;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+#btnTodosRubros {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#btnTodosRubros:hover {
+  background: #3a8a33;
+}
+
+/* Mapa */
+#map {
+  height: 400px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  margin: 1rem auto;
+  max-width: 1200px;
+}
+
+/* Lista flotante de proveedores */
+.providers {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  padding: 1rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* ----------- PERFIL ----------- */
+.perfil-container {
+  max-width: 600px;
+  margin: 1rem auto;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+}
+
+.perfil-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #4caf50;
+}
+
+.btn-edit-avatar {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #6a4fb0;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  padding: 0.25rem 0.3rem;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.3);
+}
+
+.hidden-input {
+  display: none;
+}
+
+.perfil-info h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4caf50;
+}
+
+.perfil-sub {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* Formulario perfil */
+.perfil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: #4caf50;
+}
+
+.form-group input,
+.form-group textarea {
+  flex-grow: 1;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #6a4fb0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #4caf50;
+  outline: none;
+}
+
+.btn-guardar {
+  background: #4caf50;
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.75rem 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-guardar:hover {
+  background: #3a8a33;
+}
+
+/* Contenedor general de chats */
+.chats-container {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.chats-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+  color: #1fa67a; /* Verde principal */
+  font-weight: 700;
+}
+
+.chats-container .sub {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+/* Lista de chats */
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+}
+
+/* Tarjetas de cada chat */
+.chat-card {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.05);
+  outline-offset: 2px;
+}
+
+.chat-card:focus,
+.chat-card:hover {
+  background: #1fa67a;
+  color: #fff;
+  outline: none;
+}
+
+/* Ventana de chat individual */
+.chat-window {
+  max-width: 480px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  overflow: hidden;
+  position: relative;
+  z-index: 100;
+}
+
+/* Ocultar ventana */
+.hidden {
+  display: none !important;
+}
+
+/* Header del chat */
+.chat-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #1fa67a;
+  color: white;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.btn-back {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.btn-back:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.chat-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* Mensajes */
+.chat-messages {
+  flex: 1;
+  padding: 12px 16px;
+  overflow-y: auto;
+  background: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  outline: none;
+}
+
+/* Mensajes cliente */
+.chat-msg-cliente {
+  align-self: flex-end;
+  background: #6a4fb0;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 16px 16px 0 16px;
+  max-width: 70%;
+  word-wrap: break-word;
+  font-size: 0.9rem;
+}
+
+/* Mensajes prestador */
+.chat-msg-prestador {
+  align-self: flex-start;
+  background: #1fa67a;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 0;
+  max-width: 70%;
+  word-wrap: break-word;
+  font-size: 0.9rem;
+}
+
+/* Input y botón enviar */
+.chat-input {
+  display: flex;
+  padding: 12px 16px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+
+.chat-input input[type="text"] {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 24px;
+  font-size: 1rem;
+  outline-offset: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.chat-input input[type="text"]:focus {
+  border-color: #1fa67a;
+  outline: none;
+}
+
+/* ----------- CHATS ----------- */
+
+.chat-input button {
+  background: #1fa67a;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  margin-left: 8px;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.chat-input button:hover {
+  background: #167b5a;
+}
+
+.chat-input button:focus {
+  outline: 2px solid #167b5a;
+  outline-offset: 2px;
+}
+
+/* Scrollbar para chat y lista */
+.chat-list::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-list::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb {
+  background-color: rgba(31, 166, 122, 0.5);
+  border-radius: 4px;
+}
+
+
+/* ----------- PEDIDOS ----------- */
+.orders-list {
+  max-width: 700px;
+  margin: 1rem auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  padding: 1rem;
+}
+
+/* ----------- CONFIGURACIÓN ----------- */
+.config-container {
+  max-width: 900px;
+  margin: 1rem auto;
+  display: flex;
+  gap: 1rem;
+}
+
+.config-menu {
+  flex-basis: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.config-link {
+  background: #f5f8fa;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
+  color: #6a4fb0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.3s ease;
+}
+
+.config-link i {
+  font-size: 1.2rem;
+}
+
+.config-link.active,
+.config-link:hover {
+  background: #6a4fb0;
+  color: white;
+}
+
+/* Contenido de configuración */
+.config-content {
+  flex-grow: 1;
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  min-height: 350px;
+}
+
+.config-section {
+  display: none;
+}
+
+.config-section.active {
+  display: block;
+}
+
+/* Switch estilo */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 24px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #4caf50;
+}
+
+input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+/* Checkbox list en privacidad */
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Botones configuracion */
+.btn-outline {
+  background: transparent;
+  border: 2px solid #6a4fb0;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  color: #6a4fb0;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: #6a4fb0;
+  color: white;
+}
+
+/* Temas apariencia */
+.theme-options {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.theme-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.theme-btn:hover {
+  border-color: #4caf50;
+}
+
+/* ----------- MODALES ----------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  max-width: 400px;
+  width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.2);
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #6a4fb0;
+  transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+  color: #4caf50;
+}
+
+/* Formulario modales */
+.modal-content form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #4caf50;
+}
+
+.modal-content form input,
+.modal-content form select,
+.modal-content form textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #6a4fb0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.modal-content form input:focus,
+.modal-content form select:focus,
+.modal-content form textarea:focus {
+  border-color: #4caf50;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.btn-primary {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #3a8a33;
+}
+
+.msg {
+  max-width: 70%;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  font-size: 1rem;
+  line-height: 1.3;
+  word-wrap: break-word;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.msg.sent {
+  background-color: #4caf50;
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 6px rgb(72 163 60 / 0.8);
+}
+
+.msg.received {
+  background-color: #e0e0e0;
+  color: #333;
+  margin-right: auto;
+  border-bottom-left-radius: 4px;
+}
+
+.btn-floating {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #6a4fb0; /* color violeta para que combine */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+.btn-floating:hover {
+  background: #593ea0;
+}
